@@ -20,3 +20,6 @@ htmlcov/
 
 # Database
 *.sqlite3
+
+#user uploaded media
+/media/
