@@ -32,3 +32,19 @@ class SaleItem(models.Model):
                 name='sale_item_quantity_positive'
             )
         ]
+
+
+class Return(models.Model):
+    sale_item = models.ForeignKey(SaleItem, on_delete=models.PROTECT, related_name='returns',
+                                  verbose_name='آیتم فروش')
+    quantity = models.PositiveIntegerField(validators=[MinValueValidator(1)], verbose_name='تعداد')
+    description = models.TextField(verbose_name='توضیحات')
+    return_date = models.DateTimeField(verbose_name='تاریخ مرجوعی')
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(quantity__gte=1),
+                name='return_quantity_positive'
+            )
+        ]
