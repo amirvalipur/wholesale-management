@@ -14,7 +14,8 @@ class Product(models.Model):
     image = models.ImageField(upload_to='products/', null=True, blank=True, verbose_name='تصویر')
     price = models.DecimalField(max_digits=15, decimal_places=2, validators=[MinValueValidator(0)], default=0,
                                 verbose_name='قیمت')
-    min_order_quantity = models.PositiveIntegerField(default=1, verbose_name='حداقل تعداد سفارش')
+    min_order_quantity = models.PositiveIntegerField(default=1, verbose_name='حداقل تعداد سفارش',
+                                                     validators=[MinValueValidator(1)])
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name='products', verbose_name='دسته بندی')
 
     class Meta:
@@ -22,6 +23,10 @@ class Product(models.Model):
             models.CheckConstraint(
                 condition=models.Q(price__gte=0),
                 name='price_must_be_positive',
+            ),
+            models.CheckConstraint(
+                condition=models.Q(min_order_quantity__gte=1),
+                name='min_order_quantity_at_least',
             )
         ]
 
